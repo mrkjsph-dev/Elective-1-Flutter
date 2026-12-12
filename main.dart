@@ -20,7 +20,7 @@ class IulatApp extends StatelessWidget {
 
 /* Ito ay para sa mobile view sa desktop. 
 Kung full screen, tanggalin nalang builder property sa MaterialApp. 
-Placeholder palang nasa home_screen.dart -LOPENA
+Placeholder palang nasa home_screen.dart
 
 import 'package:material_ui/material_ui.dart';
 import 'screens/splash_screen.dart';
