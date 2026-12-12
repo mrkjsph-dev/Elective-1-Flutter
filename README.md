@@ -1,8 +1,8 @@
 # Elective-1-Flutter
 User Screen for iULAT Reporting App
-- Assets for images (logo)
-- SplashScreen
-- IntroScreen
-- LoginScreen
-- RegisterScreen
-- HomeScreen
+1. Assets for images (logo)
+2. SplashScreen
+3. IntroScreen
+4. LoginScreen
+5. RegisterScreen
+6. HomeScreen
