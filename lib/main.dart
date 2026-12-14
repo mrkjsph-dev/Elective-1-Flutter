@@ -1,5 +1,9 @@
-import 'package:material_ui/material_ui.dart';
+
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
 import 'screens/splash_screen.dart';
+import 'theme/app_colors.dart';
 
 void main() {
   runApp(const IulatApp());
@@ -10,34 +14,28 @@ class IulatApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final fontFamily = GoogleFonts.plusJakartaSans().fontFamily;
+
     return MaterialApp(
       title: 'iULAT',
       debugShowCheckedModeBanner: false,
-      home: const SplashScreen(),
-    );
-  }
-}
 
-/* Ito ay para sa mobile view sa desktop. 
-Kung full screen, tanggalin nalang builder property sa MaterialApp. 
-Placeholder palang nasa home_screen.dart -LOPENA
+      theme: ThemeData(
+        useMaterial3: true,
+        fontFamily: fontFamily,
+        scaffoldBackgroundColor: AppColors.bg,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: AppColors.primary,
+          primary: AppColors.primary,
+          surface: AppColors.surface,
+        ),
+      ),
 
-import 'package:material_ui/material_ui.dart';
-import 'screens/splash_screen.dart';
+      /* Ito ay para sa mobile view sa desktop.
+         Kung full screen, tanggalin nalang builder property sa MaterialApp.
+         Placeholder palang nasa home_screen.dart -LOPENA
+      */
 
-void main() {
-  runApp(const IulatApp());
-}
-
-class IulatApp extends StatelessWidget {
-  const IulatApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'iULAT',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(fontFamily: 'Inter'),
       builder: (context, child) {
         return Container(
           color: const Color(0xFFE6E2DB), // side background on wide screens
@@ -49,8 +47,8 @@ class IulatApp extends StatelessWidget {
           ),
         );
       },
+
       home: const SplashScreen(),
     );
   }
 }
-*/
