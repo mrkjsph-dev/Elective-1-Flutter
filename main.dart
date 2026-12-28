@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'Admin/admin_shell.dart';
+import 'lib/Admin/admin_shell.dart';
 
 void main() {
   runApp(const IulatAdminApp());
