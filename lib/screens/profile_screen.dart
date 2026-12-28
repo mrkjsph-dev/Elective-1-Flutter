@@ -4,7 +4,6 @@ class ProfileScreen extends StatefulWidget {
   final String fullName;
   final String barangay;
 
-  // Connect this callback to your actual login/logout flow later.
   final VoidCallback? onLogout;
 
   const ProfileScreen({
