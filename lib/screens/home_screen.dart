@@ -1,5 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../widgets/widgets.dart';
+import 'feed_screen.dart';
+import 'notifications_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final String fullName;
@@ -44,7 +48,6 @@ class _HomeScreenState extends State<HomeScreen> {
   // Sample advisories. Images are optional (a gray placeholder shows if missing).
   final List<Map<String, String>> _advisories = [
     {
-      'image': 'assets/images/advisory1.png',
       'tag': 'Cleanup Drive',
       'title': 'Barangay-wide cleanup this Saturday',
       'desc':
@@ -52,7 +55,6 @@ class _HomeScreenState extends State<HomeScreen> {
       'date': 'Dec 14, 2026',
     },
     {
-      'image': 'assets/images/advisory2.png',
       'tag': 'Road Works',
       'title': 'Road repair along Aguinaldo Highway',
       'desc': 'Expect slow traffic from 9 PM to 4 AM. Use alternate routes.',
@@ -314,26 +316,29 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      clipBehavior: Clip.antiAlias, // keeps the image inside rounded corners
+      clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Image.asset(
-            item['image']!,
+            item['image'] ?? '',
             height: 130,
             width: double.infinity,
             fit: BoxFit.cover,
-            errorBuilder: (_, _, _) => Container(
-              height: 130,
-              width: double.infinity,
-              color: const Color(0xFFE6E2DB),
-              child: const Icon(
-                Icons.image_outlined,
-                size: 36,
-                color: greyText,
-              ),
-            ),
+            errorBuilder: (context, error, stackTrace) {
+              return Container(
+                height: 130,
+                width: double.infinity,
+                color: const Color(0xFFE6E2DB),
+                child: const Icon(
+                  Icons.campaign_outlined,
+                  size: 36,
+                  color: greyText,
+                ),
+              );
+            },
           ),
+
           Padding(
             padding: const EdgeInsets.all(14),
             child: Column(
@@ -352,7 +357,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
-                        item['tag']!,
+                        item['tag'] ?? '',
                         style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
@@ -361,23 +366,27 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                     Text(
-                      item['date']!,
+                      item['date'] ?? '',
                       style: const TextStyle(fontSize: 11, color: greyText),
                     ),
                   ],
                 ),
+
                 const SizedBox(height: 10),
+
                 Text(
-                  item['title']!,
+                  item['title'] ?? '',
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: darkText,
                   ),
                 ),
+
                 const SizedBox(height: 6),
+
                 Text(
-                  item['desc']!,
+                  item['desc'] ?? '',
                   style: const TextStyle(
                     fontSize: 12,
                     color: greyText,
@@ -481,9 +490,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final tabs = <Widget>[
       _homeTab(),
       _placeholderTab('Reports'),
-      _placeholderTab('Feed'),
-      _placeholderTab('Notifications'),
-      _placeholderTab('Profile'),
+      const FeedScreen(), 
+      const NotificationsScreen(),
+      const ProfileScreen(),
     ];
 
     return Scaffold(
